@@ -1,7 +1,12 @@
 name: roots
 
+# Compares the embedded trust roots with the public keys in the pinned
+# transparency report.
 on:
   workflow_call:
+
+permissions:
+  contents: read
 
 env:
   TRANSPARENCY_REPO_COMMIT: a777f1093774ed4b1bbcfbaa69bd1272ac141909 # Commit of the transparency report the roots are mirrored from
