@@ -87,6 +87,20 @@ jobs:
           tag=$(git describe --tags --abbrev=0 --match 'v*' "$BASE_SHA")
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
+      # The check resolves dependencies from scratch instead of reading
+      # Cargo.lock, so the waiting period in .cargo/config.toml rejects a new
+      # darkbio-crypto release that the manifest requires. Patch in the locked
+      # version from its release tag in crypto-rs instead. A git source has no
+      # publish time, so only the crypto-rs crates skip the waiting period.
+      - name: Take darkbio-crypto from its release tag
+        run: |
+          pkgid=$(cargo pkgid darkbio-crypto)
+          cat >> .cargo/config.toml <<EOF
+          [patch.crates-io.darkbio-crypto]
+          git = "https://github.com/dark-bio/crypto-rs"
+          tag = "v${pkgid##*@}"
+          EOF
+
       - name: Check the public API against the latest release
         uses: obi1kenobi/cargo-semver-checks-action@v2
         with:
