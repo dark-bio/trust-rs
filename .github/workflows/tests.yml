@@ -1,17 +1,23 @@
 name: tests
 
+# Builds and tests every feature combination on Linux, macOS and Windows, and
+# builds them for WASM. It also checks formatting, lints, docs, API
+# compatibility with the last release and the trust roots.
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   test:
-    name: Test on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -33,7 +39,6 @@ jobs:
         run: cargo hack test --feature-powerset
 
   wasm:
-    name: Build on WASM
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -51,14 +56,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: cargo fmt --all -- --check
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
 
   clippy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: cargo install --locked cargo-hack
-      - run: cargo hack clippy --feature-powerset --all-targets -- -D warnings
+
+      - name: Install cargo-hack
+        run: cargo install --locked cargo-hack
+
+      - name: Run clippy
+        run: cargo hack clippy --feature-powerset --all-targets -- -D warnings
 
   docs:
     runs-on: ubuntu-latest
@@ -66,7 +77,9 @@ jobs:
       RUSTDOCFLAGS: -D warnings
     steps:
       - uses: actions/checkout@v7
-      - run: cargo doc --all-features --no-deps
+
+      - name: Build the docs
+        run: cargo doc --all-features --no-deps
 
   semver:
     if: github.event_name == 'pull_request'
