@@ -1,6 +1,6 @@
 [package]
 name = "darkbio-trust"
-version = "0.8.2"
+version = "0.8.3"
 authors = ["Péter Szilágyi <peter@dark.bio>"]
 description = "Dark Bio ecosystem roots of trust"
 repository = "https://github.com/dark-bio/trust-rs"
@@ -9,7 +9,7 @@ categories = ["cryptography", "authentication"]
 keywords = ["ark", "dark-bio", "attestation", "cwt"]
 license = "BSD-3-Clause"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 
 [package.metadata.docs.rs]
 all-features = true
@@ -22,6 +22,6 @@ staging = []
 develop = []
 
 [dependencies]
-darkbio-crypto = { version = "0.21.5", features = ["cwt", "rsa"] }
-hex = "0.4"
-thiserror = "2.0"
+darkbio-crypto = { version = "0.21.7", features = ["cwt", "rsa"] }
+hex = "0.4.3"
+thiserror = "2.0.21"

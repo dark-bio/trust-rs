@@ -196,9 +196,9 @@ dependencies = [
 
 [[package]]
 name = "darkbio-crypto"
-version = "0.21.5"
+version = "0.21.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4685d18f0a066036b31ae7fcc24c35ec3677c8e840848c99b1de159fbe0165db"
+checksum = "f178f1a2fff740fd207f8a5c6204c468208e0d24c3346ea35359a499a645d236"
 dependencies = [
  "base64",
  "chacha20poly1305",
@@ -221,9 +221,9 @@ dependencies = [
 
 [[package]]
 name = "darkbio-crypto-cbor-derive"
-version = "0.21.5"
+version = "0.21.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cdb57462c3976af03edfd3571bbcbf9a61e176dc9351159d555ab1316501f5d1"
+checksum = "0871a9b4ba2e33742c45354b12908d3abf104f9d17aebac4893135136a7a6ece"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -232,7 +232,7 @@ dependencies = [
 
 [[package]]
 name = "darkbio-trust"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "darkbio-crypto",
  "hex",
@@ -426,12 +426,13 @@ dependencies = [
 
 [[package]]
 name = "keccak"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+checksum = "6e02f1e37c90b7e3bbc99980de74d43c7e4c926069ab6265c66237d9b1e90fa8"
 dependencies = [
  "cfg-if",
  "cpufeatures",
+ "hybrid-array",
 ]
 
 [[package]]
@@ -469,11 +470,13 @@ dependencies = [
 
 [[package]]
 name = "ml-kem"
-version = "0.3.7"
+version = "0.3.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db23cb70644d33429056b818d723b97a1c4f830086d8240a6650c6e87331f7f1"
+checksum = "9925a4d0a6f32ee14147ecbc92a268e7caf4d763225c7c71241d2bae0ac61d4c"
 dependencies = [
+ "cpufeatures",
  "hybrid-array",
+ "keccak",
  "kem",
  "module-lattice",
  "rand_core",
